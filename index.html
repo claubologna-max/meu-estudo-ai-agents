@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trilha de Estudos - AI Agents for Beginners</title>
+  <!-- Biblioteca que transforma o texto Markdown (.md) em página web visual igual ao GitHub -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    :root {
+      --verde-escuro: #2f4529;
+      --verde-folha: #4a6741;
+      --verde-oliva: #6b8e23;
+      --verde-suave: #e9f0e6;
+      --fundo: #f4f7f2;
+      --texto: #232e20;
+      --borda: #d5e0d0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--fundo);
+      color: var(--texto);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Barra lateral de navegação */
+    aside {
+      width: 340px;
+      background: #ffffff;
+      border-right: 1px solid var(--borda);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      position: sticky;
+      top: 0;
+      flex-shrink: 0;
+    }
+
+    .sidebar-header {
+      background: linear-gradient(135deg, var(--verde-escuro), var(--verde-folha));
+      color: #ffffff;
+      padding: 20px;
+    }
+
+    .sidebar-header h1 {
+      margin: 0 0 6px;
+      font-size: 1.2rem;
+    }
+
+    .sidebar-header p {
+      margin: 0 0 12px;
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    .progress-container {
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+
+    .progress-bar {
+      background: #a8d672;
+      height: 100%;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .progress-stats {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .lista-menu {
+      overflow-y: auto;
+      flex: 1;
+      padding: 10px;
+    }
+
+    .item-aula {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      margin-bottom: 4px;
+      transition: background 0.15s;
+    }
+
+    .item-aula:hover {
+      background: var(--verde-suave);
+    }
+
+    .item-aula.ativa {
+      background: var(--verde-suave);
+      border-color: var(--verde-oliva);
+      font-weight: 600;
+    }
+
+    .item-aula input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--verde-folha);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .item-titulo {
+      font-size: 0.88rem;
+      color: var(--texto);
+      line-height: 1.3;
+    }
+
+    .item-aula.concluida .item-titulo {
+      text-decoration: line-through;
+      color: #6c7d67;
+    }
+
+    /* Área principal de leitura estilo GitHub */
+    main {
+      flex: 1;
+      padding: 32px 48px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .leitor-card {
+      background: #ffffff;
+      border: 1px solid var(--borda);
+      border-radius: 12px;
+      padding: 36px 44px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .barra-topo-leitor {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--borda);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-acao {
+      background: var(--verde-folha);
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-acao:hover {
+      background: var(--verde-escuro);
+    }
+
+    /* Formatação visual estilo GitHub Markdown */
+    .markdown-body {
+      line-height: 1.65;
+      font-size: 1rem;
+      color: #1f2328;
+    }
+
+    .markdown-body h1, .markdown-body h2 {
+      border-bottom: 1px solid #d8dee4;
+      padding-bottom: 0.3em;
+      color: var(--verde-escuro);
+      margin-top: 24px;
+    }
+
+    .markdown-body h3 {
+      color: var(--verde-folha);
+      margin-top: 20px;
+    }
+
+    .markdown-body img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      margin: 16px 0;
+      border: 1px solid #e1e4e8;
+    }
+
+    .markdown-body pre {
+      background: #f6f8fa;
+      padding: 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      border: 1px solid #d0d7de;
+      font-size: 0.9rem;
+    }
+
+    .markdown-body code {
+      background: rgba(175, 184, 193, 0.2);
+      padding: 0.2em 0.4em;
+      border-radius: 4px;
+      font-family: Consolas, monospace;
+      font-size: 0.9em;
+    }
+
+    .markdown-body pre code {
+      background: transparent;
+      padding: 0;
+    }
+
+    .markdown-body table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 16px 0;
+    }
+
+    .markdown-body th, .markdown-body td {
+      border: 1px solid #d0d7de;
+      padding: 8px 12px;
+      text-align: left;
+    }
+
+    .markdown-body th {
+      background: var(--verde-suave);
+    }
+
+    .markdown-body blockquote {
+      border-left: 4px solid var(--verde-oliva);
+      padding: 4px 16px;
+      color: #57606a;
+      background: #fafcf9;
+      margin: 16px 0;
+    }
+
+    .notas-rodape {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 2px dashed var(--borda);
+    }
+
+    .notas-rodape textarea {
+      width: 100%;
+      min-height: 90px;
+      padding: 12px;
+      border: 1px solid var(--borda);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 820px) {
+      body { flex-direction: column; }
+      aside { width: 100%; height: auto; position: static; }
+      main { padding: 16px; }
+      .leitor-card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <aside>
+    <div class="sidebar-header">
+      <h1>AI Agents for Beginners</h1>
+      <p>Curso Microsoft • Visualizador PT-BR</p>
+      <div class="progress-container">
+        <div class="progress-bar" id="barra-progresso"></div>
+      </div>
+      <div class="progress-stats">
+        <span id="texto-contagem">0/19 concluídas</span>
+        <span id="texto-porcentagem">0%</span>
+      </div>
+    </div>
+    <div class="lista-menu" id="lista-menu"></div>
+  </aside>
+
+  <main>
+    <div class="leitor-card">
+      <div class="barra-topo-leitor">
+        <span id="indicador-aula" style="font-weight: 700; color: var(--verde-folha);">Selecione uma aula</span>
+        <div style="display: flex; gap: 8px;">
+          <button class="btn-acao" id="btn-concluir-atual" onclick="marcarAulaAtual()">✓ Marcar como concluída</button>
+        </div>
+      </div>
+
+      <article class="markdown-body" id="conteudo-aula">
+        <p>Carregando conteúdo da aula...</p>
+      </article>
+
+      <div class="notas-rodape">
+        <strong style="color: var(--verde-escuro);">📝 Minhas anotações desta aula:</strong>
+        <textarea id="campo-nota" placeholder="Escreva aqui seus resumos, comandos importantes ou dúvidas..." oninput="salvarNotaAtual()"></textarea>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const licoes = [
+      { id: "00", titulo: "00 - Configuração do Ambiente", pasta: "00-course-setup" },
+      { id: "01", titulo: "01 - Introdução aos Agentes de IA", pasta: "01-intro-to-ai-agents" },
+      { id: "02", titulo: "02 - Explorando Frameworks Agênticos", pasta: "02-explore-agentic-frameworks" },
+      { id: "03", titulo: "03 - Padrões de Design Agêntico", pasta: "03-agentic-design-patterns" },
+      { id: "04", titulo: "04 - Uso de Ferramentas (Tool Use)", pasta: "04-tool-use" },
+      { id: "05", titulo: "05 - Agentic RAG", pasta: "05-agentic-rag" },
+      { id: "06", titulo: "06 - Construindo Agentes Confiáveis", pasta: "06-building-trustworthy-agents" },
+      { id: "07", titulo: "07 - Padrão de Planejamento (Planning)", pasta: "07-planning-design" },
+      { id: "08", titulo: "08 - Padrão Multi-Agente", pasta: "08-multi-agent" },
+      { id: "09", titulo: "09 - Padrão de Metacognição", pasta: "09-metacognition" },
+      { id: "10", titulo: "10 - Agentes de IA em Produção", pasta: "10-ai-agents-production" },
+      { id: "11", titulo: "11 - Protocolos Agênticos (MCP, A2A)", pasta: "11-agentic-protocols" },
+      { id: "12", titulo: "12 - Engenharia de Contexto", pasta: "12-context-engineering" },
+      { id: "13", titulo: "13 - Gerenciamento de Memória Agêntica", pasta: "13-agent-memory" },
+      { id: "14", titulo: "14 - Microsoft Agent Framework", pasta: "14-microsoft-agent-framework" },
+      { id: "15", titulo: "15 - Agentes de Navegador (Browser Use)", pasta: "15-browser-use" },
+      { id: "16", titulo: "16 - Implantando Agentes Escaláveis", pasta: "16-deploying-scalable-agents" },
+      { id: "17", titulo: "17 - Criando Agentes de IA Locais", pasta: "17-creating-local-ai-agents" },
+      { id: "18", titulo: "18 - Protegendo Agentes de IA", pasta: "18-securing-ai-agents" }
+    ];
+
+    const STORAGE_CHECK = "ai_agents_progresso_v1";
+    const STORAGE_NOTAS = "ai_agents_notas_v1";
+
+    let estadoCheck = JSON.parse(localStorage.getItem(STORAGE_CHECK) || "{}");
+    let estadoNotas = JSON.parse(localStorage.getItem(STORAGE_NOTAS) || "{}");
+    let aulaAtualId = "01";
+
+    function renderizarMenu() {
+      const menu = document.getElementById("lista-menu");
+      menu.innerHTML = "";
+
+      licoes.forEach(licao => {
+        const marcada = !!estadoCheck[licao.id];
+        const ativa = licao.id === aulaAtualId;
+
+        const div = document.createElement("div");
+        div.className = `item-aula ${marcada ? "concluida" : ""} ${ativa ? "ativa" : ""}`;
+
+        const chk = document.createElement("input");
+        chk.type = "checkbox";
+        chk.checked = marcada;
+        chk.onclick = (e) => {
+          e.stopPropagation();
+          alternarCheck(licao.id);
+        };
+
+        const span = document.createElement("span");
+        span.className = "item-titulo";
+        span.textContent = licao.titulo;
+
+        div.onclick = () => carregarAula(licao.id);
+        div.appendChild(chk);
+        div.appendChild(span);
+        menu.appendChild(div);
+      });
+
+      atualizarBarra();
+    }
+
+    async function carregarAula(id) {
+      aulaAtualId = id;
+      const licao = licoes.find(l => l.id === id);
+      renderizarMenu();
+
+      document.getElementById("indicador-aula").textContent = licao.titulo;
+      document.getElementById("campo-nota").value = estadoNotas[id] || "";
+      document.getElementById("btn-concluir-atual").textContent = estadoCheck[id] ? "✓ Concluída (Desmarcar)" : "✓ Marcar como concluída";
+
+      const areaConteudo = document.getElementById("conteudo-aula");
+      areaConteudo.innerHTML = "<p>Carregando texto da aula...</p>";
+
+      const caminhoPtBr = `translations/pt-br/${licao.pasta}/README.md`;
+      const caminhoOriginal = `${licao.pasta}/README.md`;
+
+      try {
+        let resposta = await fetch(caminhoPtBr);
+        let pastaBase = `translations/pt-br/${licao.pasta}/`;
+
+        if (!resposta.ok) {
+          resposta = await fetch(caminhoOriginal);
+          pastaBase = `${licao.pasta}/`;
+        }
+
+        if (!resposta.ok) throw new Error("Arquivo não encontrado");
+
+        let textoMd = await resposta.text();
+
+        // Corrige caminhos relativos das imagens para aparecerem corretamente no navegador
+        textoMd = textoMd.replace(/!\[([^\]]*)\]\((?!http)([^)]+)\)/g, (match, alt, src) => {
+          const caminhoLimpo = src.replace(/^\.\//, "");
+          return `![${alt}](${pastaBase}${caminhoLimpo})`;
+        });
+
+        areaConteudo.innerHTML = marked.parse(textoMd);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (erro) {
+        areaConteudo.innerHTML = `
+          <div style="background: #fff8e6; border: 1px solid #f0c36d; padding: 20px; border-radius: 8px;">
+            <h3 style="margin-top: 0; color: #8a5a00;">Abra pelo Live Server do VS Code</h3>
+            <p>Para visualizar o conteúdo formatado das aulas aqui dentro, abra este arquivo usando a extensão <strong>Live Server</strong>:</p>
+            <ol>
+              <li>No VS Code, clique com o botão direito sobre o arquivo <code>index.html</code>.</li>
+              <li>Escolha <strong>Open with Live Server</strong> (ou clique em <strong>Go Live</strong> no canto inferior direito).</li>
+            </ol>
+          </div>
+        `;
+      }
+    }
+
+    function alternarCheck(id) {
+      estadoCheck[id] = !estadoCheck[id];
+      localStorage.setItem(STORAGE_CHECK, JSON.stringify(estadoCheck));
+      renderizarMenu();
+      if (id === aulaAtualId) {
+        document.getElementById("btn-concluir-atual").textContent = estadoCheck[id] ? "✓ Concluída (Desmarcar)" : "✓ Marcar como concluída";
+      }
+    }
+
+    function marcarAulaAtual() {
+      alternarCheck(aulaAtualId);
+    }
+
+    function salvarNotaAtual() {
+      estadoNotas[aulaAtualId] = document.getElementById("campo-nota").value;
+      localStorage.setItem(STORAGE_NOTAS, JSON.stringify(estadoNotas));
+    }
+
+    function atualizarBarra() {
+      const total = licoes.length;
+      const concluidas = licoes.filter(l => estadoCheck[l.id]).length;
+      const porcentagem = Math.round((concluidas / total) * 100);
+
+      document.getElementById("barra-progresso").style.width = porcentagem + "%";
+      document.getElementById("texto-contagem").textContent = `${concluidas}/${total} concluídas`;
+      document.getElementById("texto-porcentagem").textContent = `${porcentagem}%`;
+    }
+
+    carregarAula("01");
+  </script>
+</body>
+</html>
+
