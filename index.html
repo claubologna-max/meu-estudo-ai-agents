@@ -380,12 +380,12 @@
       const areaConteudo = document.getElementById("conteudo-aula");
       areaConteudo.innerHTML = "<p>Carregando texto da aula...</p>";
 
-      const caminhoPtBr = `translations/pt-br/${licao.pasta}/README.md`;
+      const caminhoPtBr = `translations/pt-BR/${licao.pasta}/README.md`;
       const caminhoOriginal = `${licao.pasta}/README.md`;
 
       try {
         let resposta = await fetch(caminhoPtBr);
-        let pastaBase = `translations/pt-br/${licao.pasta}/`;
+        let pastaBase = `translations/pt-BR/${licao.pasta}/`;
 
         if (!resposta.ok) {
           resposta = await fetch(caminhoOriginal);
